@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "NextAgent: progress-driven orchestration for AI systems"
+message: "If you use NextAgent in your work, please cite it."
+type: software
+authors:
+  - given-names: Vinay
+    family-names: Yadav
+repository-code: "https://github.com/vinayad/NextAgent"
+abstract: >-
+  NextAgent is a lightweight, dependency-free routing layer for multi-agent AI
+  systems. Instead of routing by task type, it selects the agent most likely to
+  create the next meaningful unit of progress, based on the current solution
+  state, confidence gaps, cost, and recent progress trajectory.
+keywords:
+  - multi-agent
+  - agent-orchestration
+  - llm-agents
+  - decision-making
+license: MIT
+version: 0.1.0
