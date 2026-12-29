@@ -18,7 +18,7 @@ whole sequence again to get back to an earlier agent. Routing by state has no su
 constraint — if the state now needs the diagnostician again, the diagnostician scores
 highest again, and control jumps straight back to it.
 
-See [examples/benchmark.py](../examples/benchmark.py) for the flagship comparison on a
+See [examples/benchmark.py](https://github.com/vinayad/NextAgent/blob/main/examples/benchmark.py) for the flagship comparison on a
 production-incident scenario where the first hypothesis is wrong and the first fix
 fails:
 
@@ -34,10 +34,10 @@ responder must make — it is honest, not avoidable.
 
 ## The loop
 
-State flows through [`State`](../nextagent/state.py): a goal, a confidence in `[0, 1]`,
-a list of open [`Gap`](../nextagent/state.py)s (each with `tags` and a `severity`),
-a history of [`Step`](../nextagent/state.py)s, a shared `blackboard`, and accumulated
-cost. Each tick of the engine ([`engine.py`](../nextagent/engine.py)) does this:
+State flows through [`State`](https://github.com/vinayad/NextAgent/blob/main/nextagent/state.py): a goal, a confidence in `[0, 1]`,
+a list of open [`Gap`](https://github.com/vinayad/NextAgent/blob/main/nextagent/state.py)s (each with `tags` and a `severity`),
+a history of [`Step`](https://github.com/vinayad/NextAgent/blob/main/nextagent/state.py)s, a shared `blackboard`, and accumulated
+cost. Each tick of the engine ([`engine.py`](https://github.com/vinayad/NextAgent/blob/main/nextagent/engine.py)) does this:
 
 ```text
 state = State(goal, confidence=initial_confidence, gaps=initial_gaps)
@@ -69,7 +69,7 @@ ground truth). The gap between them is the learning signal.
 
 ## Selection score
 
-[`Selector.select`](../nextagent/selector.py) computes a [`Score`](../nextagent/selector.py)
+[`Selector.select`](https://github.com/vinayad/NextAgent/blob/main/nextagent/selector.py) computes a [`Score`](https://github.com/vinayad/NextAgent/blob/main/nextagent/selector.py)
 per candidate agent:
 
 ```text
@@ -132,7 +132,7 @@ tick, so the engine reconsiders `writer` instead of grinding on `dba`.
 
 ## Progress delta
 
-After a step, [`ProgressEvaluator.score`](../nextagent/evaluator.py) measures realized
+After a step, [`ProgressEvaluator.score`](https://github.com/vinayad/NextAgent/blob/main/nextagent/evaluator.py) measures realized
 progress:
 
 ```text
@@ -141,7 +141,7 @@ delta = w_confidence*confidence_gain + w_gap*gap_reduction - w_cost*cost - w_ris
 
 Defaults: `w_confidence=1.0`, `w_gap=0.5`, `w_cost=0.05`, `w_risk=0.2`. `confidence_gain`
 is the increase in state confidence; `gap_reduction` is severity-weighted gaps closed;
-`cost` and `risk` come off the [`AgentResult`](../nextagent/agent.py). A step that raises
+`cost` and `risk` come off the [`AgentResult`](https://github.com/vinayad/NextAgent/blob/main/nextagent/agent.py). A step that raises
 confidence and closes a gap scores high; a step that costs a lot, opens risk, and moves
 nothing scores near zero or negative — a **no-op**.
 
@@ -155,8 +155,8 @@ run without any model training — it is just an exponential moving average over
 
 ## Stuckness and stopping
 
-[`StopPolicy.should_stop`](../nextagent/policies.py) is checked at the top of every loop
-and returns a [`StopReason(code, detail)`](../nextagent/policies.py). Stuckness uses
+[`StopPolicy.should_stop`](https://github.com/vinayad/NextAgent/blob/main/nextagent/policies.py) is checked at the top of every loop
+and returns a [`StopReason(code, detail)`](https://github.com/vinayad/NextAgent/blob/main/nextagent/policies.py). Stuckness uses
 `State.is_stuck(window, threshold)` / `recent_progress(window)`: if the summed progress
 delta over the last `stuck_window` steps (default `3`) is below `stuck_threshold`
 (default `0.02`), the solution has flatlined and the run halts rather than burning budget.

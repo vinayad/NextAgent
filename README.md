@@ -224,6 +224,11 @@ pip install -e ".[dev]" && pytest
 
 ---
 
+## Documentation
+
+Start with the [documentation guide](docs/index.md). The [contributor quickstart](docs/contributing.md)
+covers running the tests and previewing the site locally with MkDocs.
+
 ## Contributing
 
 Contributions are very welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md). Good first issues are labeled in the tracker.

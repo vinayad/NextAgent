@@ -1,0 +1,13 @@
+site_name: NextAgent
+site_description: How to route agents by progress, inspect decisions and contribute to NextAgent.
+repo_url: https://github.com/vinayad/NextAgent
+edit_uri: edit/main/docs/
+exclude_docs: |
+  /GITHUB_METADATA.md
+nav:
+  - Start here: index.md
+  - How it works:
+      - Algorithm: algorithm.md
+      - Architecture: architecture.md
+      - Framework comparison: comparison.md
+  - Contributor quickstart: contributing.md
