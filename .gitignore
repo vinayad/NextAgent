@@ -15,6 +15,7 @@ env/
 .ruff_cache/
 .coverage
 htmlcov/
+/site/
 
 # OS / editor
 .DS_Store

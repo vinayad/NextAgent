@@ -7,7 +7,7 @@ Most popular frameworks ship two things: (1) a *runtime* that runs agents, manag
 ## The core distinction
 
 - **Frameworks orchestrate.** They define *how* an agent runs and *how* messages flow.
-- **NextAgent decides.** It scores your registered agents against the current [`State`](../nextagent/state.py) — open [`Gap`](../nextagent/state.py)s, confidence, recent progress — and picks the one most likely to make the next meaningful progress. See [`selector.py`](../nextagent/selector.py) for the scoring and [`engine.py`](../nextagent/engine.py) for the loop.
+- **NextAgent decides.** It scores your registered agents against the current [`State`](https://github.com/vinayad/NextAgent/blob/main/nextagent/state.py) — open [`Gap`](https://github.com/vinayad/NextAgent/blob/main/nextagent/state.py)s, confidence, recent progress — and picks the one most likely to make the next meaningful progress. See [`selector.py`](https://github.com/vinayad/NextAgent/blob/main/nextagent/selector.py) for the scoring and [`engine.py`](https://github.com/vinayad/NextAgent/blob/main/nextagent/engine.py) for the loop.
 
 Selection score (before running an agent):
 
@@ -22,10 +22,10 @@ where `relevance` sums gap severity over open gaps whose tags intersect the agen
 > Note: the descriptions below are deliberately high-level. These projects move fast; treat specifics as "as of writing" and check upstream docs for current behavior.
 
 ### LangGraph
-A graph-based orchestration library (from the LangChain team) for building stateful, multi-step agent workflows as explicit nodes and edges. It is strong when you want a durable, inspectable control graph with checkpoints and conditional edges. NextAgent is complementary: you can wrap LangGraph nodes/agents as NextAgent [`Agent`](../nextagent/agent.py)s (or via `function_agent`) and let NextAgent decide *which node to enter next* based on solution progress, rather than hard-coding every conditional edge. If your routing logic is mostly static, LangGraph's edges may be all you need.
+A graph-based orchestration library (from the LangChain team) for building stateful, multi-step agent workflows as explicit nodes and edges. It is strong when you want a durable, inspectable control graph with checkpoints and conditional edges. NextAgent is complementary: you can wrap LangGraph nodes/agents as NextAgent [`Agent`](https://github.com/vinayad/NextAgent/blob/main/nextagent/agent.py)s (or via `function_agent`) and let NextAgent decide *which node to enter next* based on solution progress, rather than hard-coding every conditional edge. If your routing logic is mostly static, LangGraph's edges may be all you need.
 
 ### Microsoft AutoGen
-A framework for multi-agent *conversations* — agents talk to each other (and tools) to solve a task, often via patterns like group chat with a manager. It excels at conversational collaboration and code-execution loops. NextAgent does not replace the conversation; it can sit above a roster of AutoGen agents as the "who speaks next" decision when you want that choice driven by measured progress and cost rather than turn-taking heuristics. Each AutoGen agent can be adapted into an `Agent.act(state)` that returns an [`AgentResult`](../nextagent/agent.py).
+A framework for multi-agent *conversations* — agents talk to each other (and tools) to solve a task, often via patterns like group chat with a manager. It excels at conversational collaboration and code-execution loops. NextAgent does not replace the conversation; it can sit above a roster of AutoGen agents as the "who speaks next" decision when you want that choice driven by measured progress and cost rather than turn-taking heuristics. Each AutoGen agent can be adapted into an `Agent.act(state)` that returns an [`AgentResult`](https://github.com/vinayad/NextAgent/blob/main/nextagent/agent.py).
 
 ### CrewAI
 A framework for role-based agent "crews" with tasks and processes (sequential or hierarchical). It is good when your problem decomposes cleanly into roles and an ordered (or manager-delegated) plan. NextAgent relates by offering a progress-aware alternative to a fixed sequence: wrap each crew member as an agent and let the selector re-route to the agent the *state* needs — useful precisely when a plan must change mid-flight. If your task genuinely is a fixed pipeline, CrewAI's built-in process is simpler.
@@ -43,11 +43,11 @@ A lightweight SDK for building agents with tools and **handoffs**, where one age
 | **OpenAI Agents SDK** | Lightweight agent + tool + handoff SDK | Agent-authored handoffs (local, peer-to-peer) | Complementary: NextAgent adds a central selector scoring all agents against global state |
 | **NextAgent** | Routing/decision layer only | Progress-driven next-best-agent scoring over global state | — (this project) |
 
-NextAgent is **pure Python standard library, zero runtime dependencies** ([`pyproject.toml`](../pyproject.toml)), which makes it cheap to drop on top of any of the above without dragging in a conflicting dependency tree.
+NextAgent is **pure Python standard library, zero runtime dependencies** ([`pyproject.toml`](https://github.com/vinayad/NextAgent/blob/main/pyproject.toml)), which makes it cheap to drop on top of any of the above without dragging in a conflicting dependency tree.
 
 ## Why a separate decision layer at all?
 
-Because *when the plan is wrong, routing matters most.* The flagship benchmark ([`examples/benchmark.py`](../examples/benchmark.py)) models a production incident where the first root-cause hypothesis is wrong and the first fix fails — so the plan has to change mid-flight. Same engine, agents, and stop policy; only the selector differs:
+Because *when the plan is wrong, routing matters most.* The flagship benchmark ([`examples/benchmark.py`](https://github.com/vinayad/NextAgent/blob/main/examples/benchmark.py)) models a production incident where the first root-cause hypothesis is wrong and the first fix fails — so the plan has to change mid-flight. Same engine, agents, and stop policy; only the selector differs:
 
 | Strategy | Steps | No-op steps | Cost | Final confidence |
 | --- | --- | --- | --- | --- |
@@ -68,4 +68,4 @@ Reach for it only when routing is actually a decision worth making:
 
 It pays off when you have **several capable agents**, an outcome that is **uncertain or likely to require re-planning**, and you care about **steps and cost** — not just eventually getting there.
 
-See also: [`examples/03_llm_agents.py`](../examples/03_llm_agents.py) for adapting external agents, and the [README](../README.md) for the full API.
+See also: [`examples/03_llm_agents.py`](https://github.com/vinayad/NextAgent/blob/main/examples/03_llm_agents.py) for adapting external agents, and the [README](https://github.com/vinayad/NextAgent/blob/main/README.md) for the full API.

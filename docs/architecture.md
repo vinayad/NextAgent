@@ -11,22 +11,22 @@ test, fork, and reason about.
 
 ## Module layout
 
-The package lives in [`nextagent/`](../nextagent) and splits into seven small modules,
+The package lives in [`nextagent/`](https://github.com/vinayad/NextAgent/tree/main/nextagent) and splits into seven small modules,
 each with one responsibility.
 
 | Module | Type(s) | Responsibility |
 | --- | --- | --- |
-| [`state.py`](../nextagent/state.py) | `State`, `Gap` | The shared, evolving solution state: goal, confidence, open `Gap`s, history, and a free-form `blackboard`. Helpers: `open_gaps()`, `open_tags()`, `add_gap()`, `resolve_gap()`, `recent_progress(window)`, `is_stuck(window, threshold)`. |
-| [`agent.py`](../nextagent/agent.py) | `Agent`, `Capability`, `AgentResult`, `function_agent` | The unit of work. An `Agent` implements `act(state) -> AgentResult`. A `Capability` declares `handles_tags`, `cost`, and `reliability`. `AgentResult` reports `summary`, `confidence`, `resolved_gaps`, `new_gaps`, `artifacts`, `cost`, and `risk`. |
-| [`selector.py`](../nextagent/selector.py) | `Selector`, `Score`, `Decision` | Scores every agent against the current state *before* running it and returns a `Decision` (`.chosen`, `.scores`, `.note`, `.rationale()`). |
-| [`evaluator.py`](../nextagent/evaluator.py) | `ProgressEvaluator` | Scores the *realized* progress delta of a step *after* it runs. |
-| [`policies.py`](../nextagent/policies.py) | `StopPolicy`, `StopReason` | Decides when to stop the loop and why. |
-| [`trace.py`](../nextagent/trace.py) | `Trace`, `TraceEvent`, `Step` | Records each step for inspection and rendering. |
-| [`engine.py`](../nextagent/engine.py) | `NextAgent`, `RunResult` | Owns the loop that wires the others together. |
+| [`state.py`](https://github.com/vinayad/NextAgent/blob/main/nextagent/state.py) | `State`, `Gap` | The shared, evolving solution state: goal, confidence, open `Gap`s, history, and a free-form `blackboard`. Helpers: `open_gaps()`, `open_tags()`, `add_gap()`, `resolve_gap()`, `recent_progress(window)`, `is_stuck(window, threshold)`. |
+| [`agent.py`](https://github.com/vinayad/NextAgent/blob/main/nextagent/agent.py) | `Agent`, `Capability`, `AgentResult`, `function_agent` | The unit of work. An `Agent` implements `act(state) -> AgentResult`. A `Capability` declares `handles_tags`, `cost`, and `reliability`. `AgentResult` reports `summary`, `confidence`, `resolved_gaps`, `new_gaps`, `artifacts`, `cost`, and `risk`. |
+| [`selector.py`](https://github.com/vinayad/NextAgent/blob/main/nextagent/selector.py) | `Selector`, `Score`, `Decision` | Scores every agent against the current state *before* running it and returns a `Decision` (`.chosen`, `.scores`, `.note`, `.rationale()`). |
+| [`evaluator.py`](https://github.com/vinayad/NextAgent/blob/main/nextagent/evaluator.py) | `ProgressEvaluator` | Scores the *realized* progress delta of a step *after* it runs. |
+| [`policies.py`](https://github.com/vinayad/NextAgent/blob/main/nextagent/policies.py) | `StopPolicy`, `StopReason` | Decides when to stop the loop and why. |
+| [`trace.py`](https://github.com/vinayad/NextAgent/blob/main/nextagent/trace.py) | `Trace`, `TraceEvent`, `Step` | Records each step for inspection and rendering. |
+| [`engine.py`](https://github.com/vinayad/NextAgent/blob/main/nextagent/engine.py) | `NextAgent`, `RunResult` | Owns the loop that wires the others together. |
 
 ## Data flow through one step
 
-The engine ([`NextAgent.run`](../nextagent/engine.py)) loops over a single `State`,
+The engine ([`NextAgent.run`](https://github.com/vinayad/NextAgent/blob/main/nextagent/engine.py)) loops over a single `State`,
 mutating it in place and appending a `Step` per iteration until the `StopPolicy` says
 to halt.
 
@@ -97,7 +97,7 @@ Concretely, per iteration:
 
 The selector reads *state*, not *task type*. When the first root-cause hypothesis is
 wrong and the first fix fails, NextAgent routes straight back to the agent the state now
-needs instead of cycling a whole pipeline. See [`examples/benchmark.py`](../examples/benchmark.py):
+needs instead of cycling a whole pipeline. See [`examples/benchmark.py`](https://github.com/vinayad/NextAgent/blob/main/examples/benchmark.py):
 on the incident scenario NextAgent finishes in **8 steps / 1 no-op / cost 9.5**, versus a
 fixed pipeline at **12 / 5 / 13.0** and random selection at **42.2 / 35.5 / 47.3** (avg of
 8 seeds) — all reaching final confidence **0.96**. The single NextAgent no-op is the
@@ -113,7 +113,7 @@ policy=)`, so you override exactly what you need and keep the rest.
   description)`. An agent is *just* a `State -> AgentResult` callable — nothing more.
 - **Custom `Selector`.** Implement `select(state, agents, realized=None) -> Decision`.
   The default tunes via `cost_weight`, `redundancy_penalty`, and `stall_threshold`. For
-  contrast, [`examples/baselines.py`](../examples/baselines.py) ships `FixedOrderSelector`
+  contrast, [`examples/baselines.py`](https://github.com/vinayad/NextAgent/blob/main/examples/baselines.py) ships `FixedOrderSelector`
   (static pipeline) and `RandomSelector` — both plug into the *same* engine, which is how
   the benchmark stays apples-to-apples.
 - **Custom `ProgressEvaluator`.** Re-weight what "progress" means via `w_confidence`,
@@ -131,4 +131,4 @@ while integrating anything. An LLM agent reads what it needs from `state.goal`,
 an HTTP API, a tool, a shell command), and returns an `AgentResult` summarizing what it
 did and which gaps it resolved or opened. The routing core never imports those libraries —
 they live entirely inside your `act()`. See
-[`examples/03_llm_agents.py`](../examples/03_llm_agents.py) for the pattern.
+[`examples/03_llm_agents.py`](https://github.com/vinayad/NextAgent/blob/main/examples/03_llm_agents.py) for the pattern.
